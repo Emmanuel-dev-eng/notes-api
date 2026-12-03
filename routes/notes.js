@@ -1,11 +1,14 @@
 const express=require('express');
 const router=express.Router();
 const db = require('../config/db');
-const { getNotes, 
+const { 
+    
+    getNotes, 
     getNotesid,
     postValues 
     ,putNotes ,
     deleteNote
+    
     } = require('../controllers/notesController');
 
 router.get('/', getNotes);
@@ -14,7 +17,7 @@ router.get('/:id', getNotesid);
 
 router.post('/' , postValues);
 
-router.put('/l/:id' ,  putNotes)
+router.put('/:id' ,  putNotes)
 
 router.delete('/:id' , deleteNote ) 
   
