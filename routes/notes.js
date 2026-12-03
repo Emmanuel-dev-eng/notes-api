@@ -7,11 +7,14 @@ const {
     getNotesid,
     postValues 
     ,putNotes ,
-    deleteNote
+    deleteNote,
+    countNotes
     
     } = require('../controllers/notesController');
 
 router.get('/', getNotes);
+
+ router.get('/count' , countNotes)
 
 router.get('/:id', getNotesid);
 

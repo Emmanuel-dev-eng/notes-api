@@ -77,4 +77,15 @@ const deleteNote = (req, res) => {
   });
 };
 
-module.exports = { getNotes, getNotesid, postValues, putNotes, deleteNote };
+const countNotes = (req, res) =>{
+     const sql ='SELECT COUNT(*) AS total from notes'
+     db.query(sql, (err, results)=>{
+      if(err){
+        res.status(500).send('Failed fetching All')
+      }else{
+        res.json(results[0]) 
+       }
+     })
+}
+
+module.exports = { getNotes, getNotesid, postValues, putNotes, deleteNote, countNotes };
