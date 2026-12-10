@@ -1,8 +1,8 @@
 const db = require('../config/db');
+const noteModel = require('../models/noteModel');
 
 const getNotes = (req, res) => {
-  const sql = 'SELECT * FROM notes';
-  db.query(sql, (err, results) => {
+     noteModel.getAllNotes((err, results) => {
     if (err) {
       console.log(err);
       res.status(500).send('failed getting your request');
@@ -14,8 +14,7 @@ const getNotes = (req, res) => {
 
 const getNotesid = (req, res) => {
   const { id } = req.params;
-  const sql = 'SELECT * FROM notes WHERE id = ?';
-  db.query(sql, [id], (err, results) => {
+   noteModel.getAllNotesId([id], (err, results) => {
     if (err) {
       console.log(err);
       res.status(500).send(`failed getting ${id} from notes`);
@@ -32,8 +31,7 @@ const postValues = (req, res) => {
   if (!title?.trim() || !content?.trim()) {
     return res.status(400).send('Title and content are required');
 }
-  const sql = 'INSERT INTO notes (title, content) VALUES (?, ?)';
-  db.query(sql, [title, content], (err) => {
+   noteModel.postValue([title, content], (err) => {
     if (err) {
       console.log(err);
       res.status(500).send('failed to insert into notes');
