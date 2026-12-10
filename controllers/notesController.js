@@ -31,7 +31,7 @@ const postValues = (req, res) => {
   if (!title?.trim() || !content?.trim()) {
     return res.status(400).send('Title and content are required');
 }
-   noteModel.postValue([title, content], (err) => {
+   noteModel.postValue(title, content, (err) => {
     if (err) {
       console.log(err);
       res.status(500).send('failed to insert into notes');

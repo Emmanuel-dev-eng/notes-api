@@ -9,9 +9,9 @@ const getAllNotesId =(id , callback)=>{
       const sql = 'SELECT * FROM notes WHERE id = ?';
        db.query(sql, [id], callback);
 }
-const postValue =(callback)=>{
+const postValue =(title, content, callback)=>{
     const sql = 'INSERT INTO notes (title, content) VALUES (?, ?)';
-    db.query(sql , callback);
+    db.query(sql ,[title, content] ,callback);
 
 }
 
