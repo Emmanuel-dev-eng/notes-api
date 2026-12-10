@@ -47,8 +47,7 @@ const putNotes = (req, res) => {
   if (!title || !content) {
     return res.status(400).send('Title and content are required');
   }
-  const sql = 'UPDATE notes SET title = ?, content = ? WHERE id = ?';
-  db.query(sql, [title, content, id], (err, results) => {
+   noteModel.putNote(title, content, id, (err, results) => {
     if (err) {
       console.log(err);
       res.status(500).send('failed updating this field');
