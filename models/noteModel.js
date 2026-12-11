@@ -18,5 +18,9 @@ const putNote =(id, title, content,  callback)=>{
       const sql = 'UPDATE notes SET title = ?, content = ? WHERE id = ?';
     db.query(sql,[id, title, content],callback);
 }
+const deleteaNote=(id , callback)=>{
+    
+     db.query(sql, [id] , callback);
+}
 
-module.exports = {getAllNotes , getAllNotesId , postValue , putNote}; 
+module.exports = {getAllNotes , getAllNotesId , postValue , putNote, deleteaNote}; 

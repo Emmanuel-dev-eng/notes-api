@@ -62,7 +62,7 @@ const putNotes = (req, res) => {
 const deleteNote = (req, res) => {
   const { id } = req.params;
   const sql = 'DELETE FROM notes WHERE id = ?';
-  db.query(sql, [id], (err, results) => {
+  noteModel.deleteaNote([id], (err, results) => {
     if (err) {
       console.log(err);
       res.status(500).send('failed deleting field');
