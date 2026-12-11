@@ -19,8 +19,10 @@ const putNote =(id, title, content,  callback)=>{
     db.query(sql,[id, title, content],callback);
 }
 const deleteaNote=(id , callback)=>{
-    
-     db.query(sql, [id] , callback);
+      const sql = 'DELETE FROM notes WHERE id = ?';
+    db.query(sql, [id] , callback);
 }
+
+
 
 module.exports = {getAllNotes , getAllNotesId , postValue , putNote, deleteaNote}; 
