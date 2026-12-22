@@ -9,3 +9,17 @@ test('accepts a real title and content', () => {
 test('rejects a title longer than 100 characters', () => {
   assert.strictEqual(isValidNote('a'.repeat(101), 'World'), false);
 });
+
+
+test('for a missing title ', () =>{
+   assert.strictEqual(isValidNote('', 'world' ), false);
+});
+
+
+ test('if title has only space  with x ' , ()=>{
+    assert.strictEqual(isValidNote('  ' , 'x') , false)
+ });
+
+ test('Hi with undefined, expecting false' , ()=>{
+   assert.strictEqual(isValidNote('uu'), false)
+ });
