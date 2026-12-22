@@ -24,5 +24,5 @@ test('for a missing title ', () =>{
  });
 
  test('Hi with undefined, expecting false' , ()=>{
-   assert.strictEqual(isValidNote('uu'), false)
+   assert.strictEqual(isValidNote('Hi'), false)
  });
