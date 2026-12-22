@@ -9,6 +9,9 @@ test('accepts a real title and content', () => {
 test('rejects a title longer than 100 characters', () => {
   assert.strictEqual(isValidNote('a'.repeat(101), 'World'), false);
 });
+test('rejects a title longer than 100 characters', () => {
+  assert.strictEqual(isValidNote('a'.repeat(100), 'World'), false);
+});
 
 
 test('for a missing title ', () =>{
